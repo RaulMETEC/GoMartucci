@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas - GoMartucci</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/logo.png" alt="GoMartucci">
+                    <span>GoMartucci</span>
+                </div>
+                
+                <nav class="nav-links">
+                    <a href="index.html" >Início</a>
+                    <a href="produtos.html">Produtos</a>
+                    <a href="ofertas.html" class="active">Ofertas</a>
+                    <a href="contato.html">Contato</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Buscar produtos...">
+                        <button id="search-btn">🔍</button>
+                    </div>
+                    
+                    <button id="theme-toggle" class="icon-btn">🌙</button>
+                    <button id="user-btn" class="icon-btn">👤</button>
+                    <button id="cart-btn" class="icon-btn">🛒</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo da página -->
+    <main class="page-content">
+        <div class="container">
+            <h1 class="page-title">Ofertas Especiais</h1>
+            <p class="page-text">Aproveite nossas promoções exclusivas por tempo limitado. Descontos incríveis nos melhores produtos!</p>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Os produtos em oferta serão carregados via JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modais -->
+    <div id="auth-modal" class="modal-overlay">...</div>
+    <div id="product-modal" class="modal-overlay">...</div>
+    <div id="cart-sidebar" class="cart-sidebar">...</div>
+
+    <script src="scripts/products.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/app.js"></script>
+    <script>
+        // Filtra apenas produtos com preço reduzido (exemplo)
+        document.addEventListener('DOMContentLoaded', function() {
+            const offerProducts = productsData.filter(product => product.price < 1000);
+            renderProducts(offerProducts);
+        });
+    </script>
+</body>
+</html>

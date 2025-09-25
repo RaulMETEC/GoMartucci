@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMartucci - Marketplace</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body>
+   
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/logo.png" alt="GoMartucci">
+                    <span>GoMartucci</span>
+                </div>
+                
+                <nav class="nav-links">
+                    <a href="index.html" class="active">Início</a>
+                    <a href="produtos.html">Produtos</a>
+                    <a href="ofertas.html">Ofertas</a>
+                    <a href="contato.html">Contato</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Buscar produtos...">
+                        <button id="search-btn">🔍</button>
+                    </div>
+                    
+                    <button id="theme-toggle" class="icon-btn">🌙</button>
+                    <button id="user-btn" class="icon-btn">👤</button>
+                    <button id="cart-btn" class="icon-btn">🛒</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filtros -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category">Filtrar por: </label>
+                    <select id="category">
+                        <option value="todos">Todos</option>
+                        <option value="telefones">Telefones</option>
+                        <option value="eletrodomesticos">Eletrodomésticos</option>
+                        <option value="roupas">Roupas</option>
+                        <option value="comidas">Comidas</option>
+                        <option value="eletronicos">Eletrônicos</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort">Ordenar por: </label>
+                    <select id="sort">
+                        <option value="">Padrão</option>
+                        <option value="price_asc">Preço: Menor para Maior</option>
+                        <option value="price_desc">Preço: Maior para Menor</option>
+                        <option value="rating">Melhor Avaliado</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <main class="products-section">
+        <div class="container">
+            <div class="products-grid" id="products-grid">
+               
+            </div>
+        </div>
+    </main>
+
+    
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="auth-modal-title">Entrar</h2>
+                <button id="close-auth-modal">×</button>
+            </div>
+            
+            <form id="auth-form">
+                <div id="name-field" class="form-group" style="display: none;">
+                    <label>Nome</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+            
+            <div class="form-switch">
+                <p id="switch-text">
+                    Não tem uma conta? 
+                    <button type="button" id="switch-mode">Cadastre-se</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Produto -->
+    <div id="product-modal" class="modal-overlay">
+        <div class="modal product-modal">
+            <div class="modal-header">
+                <h2 id="product-modal-title">Detalhes do Produto</h2>
+                <button id="close-product-modal">×</button>
+            </div>
+            
+            <div class="product-modal-content" id="product-modal-content">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrinho de Compras -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Seu Carrinho</h2>
+            <button id="close-cart">×</button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Itens do carrinho serão carregados via JavaScript -->
+        </div>
+        
+        <div class="cart-total">
+            Total: R$ <span id="cart-total-value">0,00</span>
+        </div>
+        
+        <button class="btn btn-primary" id="checkout-btn">Finalizar Compra</button>
+    </div>
+
+    <script src="scripts/products.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
